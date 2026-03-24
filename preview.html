@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotebookLM 提示词库 - 16 个精选提示词</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0C0C0F;
+      --color-bg-card: #18181B;
+      --color-bg-card-hover: #27272A;
+      --color-primary: #6366f1;
+      --color-primary-light: #A78BFA;
+      --color-accent: #22d3ee;
+      --color-text: #f4f4f5;
+      --color-text-muted: #a1a1aa;
+      --color-border: #27272A;
+      --color-success: #22c55e;
+      --font-sans: 'DM Sans', 'Noto Sans SC', system-ui, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+      --transition: 0.2s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    .container { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 48px; }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 15, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .header .container { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.25rem; }
+    .logo-icon { font-size: 1.5rem; }
+    .nav { display: flex; align-items: center; gap: 32px; }
+    .nav-link { font-size: 0.95rem; color: var(--color-text-muted); transition: color var(--transition); }
+    .nav-link:hover { color: var(--color-text); }
+    .nav-link-cta { color: var(--color-primary-light); font-weight: 600; }
+    .nav-link-cta:hover { color: var(--color-accent); }
+    .hero { position: relative; padding: 80px 0 60px; overflow: hidden; }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.25), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 50%, rgba(34, 211, 238, 0.1), transparent);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; text-align: center; }
+    .hero-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+    .hero-desc { font-size: 1.1rem; color: var(--color-text-muted); max-width: 480px; margin: 0 auto 40px; }
+    .search-box {
+      display: flex;
+      align-items: center;
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 8px 8px 8px 20px;
+      gap: 12px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .search-box:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); }
+    .search-icon { font-size: 1.2rem; opacity: 0.6; }
+    .search-input { flex: 1; background: none; border: none; color: var(--color-text); font-size: 1rem; outline: none; }
+    .search-input::placeholder { color: var(--color-text-muted); }
+    .search-btn {
+      padding: 10px 20px;
+      background: var(--color-primary);
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius-md);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .search-btn:hover { background: var(--color-primary-light); transform: translateY(-1px); }
+    .filters { padding: 24px 0; border-bottom: 1px solid var(--color-border); }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .filter-tab {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      transition: all var(--transition);
+    }
+    .filter-tab:hover { color: var(--color-text); border-color: var(--color-primary); }
+    .filter-tab.active { color: white; background: var(--color-primary); border-color: var(--color-primary); }
+    .cards-section { padding: 48px 0 80px; }
+    .section-header { margin-bottom: 32px; }
+    .section-title { font-size: 1.75rem; font-weight: 600; margin-bottom: 8px; }
+    .section-desc { font-size: 1rem; color: var(--color-text-muted); }
+    .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      min-height: 240px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .card:hover {
+      background: var(--color-bg-card-hover);
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-card);
+      transform: translateY(-4px);
+    }
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; min-width: 0; }
+    .card-num { font-size: 0.75rem; font-weight: 600; color: var(--color-primary-light); flex-shrink: 0; }
+    .card-num-google { color: var(--color-success); }
+    .card-title-wrap { flex: 1; min-width: 0; }
+    .card-title { font-size: 1.1rem; font-weight: 600; line-height: 1.4; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; }
+    .card-badge { display: inline-block; font-size: 0.65rem; padding: 2px 8px; margin-top: 4px; color: var(--color-success); background: rgba(34, 197, 94, 0.15); border-radius: 999px; }
+    .card-category { flex-shrink: 0; padding: 4px 10px; font-size: 0.75rem; font-weight: 500; color: var(--color-primary-light); background: rgba(99, 102, 241, 0.15); border-radius: var(--radius-xl); }
+    .card-content {
+      flex: 1;
+      font-size: 13px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 16px;
+      min-width: 0;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+    .card-copy {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-primary-light);
+      background: var(--color-border);
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+    .card-copy:hover { background: rgba(99, 102, 241, 0.2); color: var(--color-accent); }
+    .card-copy.copied { color: var(--color-success); background: rgba(34, 197, 94, 0.15); }
+    .empty-state { display: none; text-align: center; padding: 80px 24px; }
+    .empty-state.visible { display: block; }
+    .empty-text { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+    .empty-hint { color: var(--color-text-muted); font-size: 0.95rem; }
+    .footer { padding: 32px 0; border-top: 1px solid var(--color-border); text-align: center; }
+    .footer p { font-size: 0.9rem; color: var(--color-text-muted); }
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 12px 24px;
+      background: var(--color-success);
+      color: white;
+      font-weight: 500;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transition: all var(--transition);
+      z-index: 1000;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+      .nav { gap: 20px; }
+      .nav-link:not(.nav-link-cta) { display: none; }
+      .hero { padding: 48px 0 40px; }
+      .search-box { flex-direction: column; padding: 16px; }
+      .search-input, .search-btn { width: 100%; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 1024px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo"><span class="logo-icon">✦</span><span class="logo-text">NotebookLM 提示词库</span></a>
+      <nav class="nav">
+        <a href="#explore" class="nav-link">全部提示词</a>
+        <a href="#categories" class="nav-link">按场景</a>
+        <a href="#explore" class="nav-link nav-link-cta" id="navGoogle" data-filter="role">Google 官方</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title">NotebookLM 提示词大全</h1>
+        <p class="hero-desc">Reddit 玩家、谷歌官方和社区验证的高效提示词，一键复制即用</p>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="搜索提示词..." autocomplete="off">
+          <button type="button" class="search-btn">搜索</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters" id="categories">
+      <div class="container">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-category="all">全部</button>
+          <button class="filter-tab" data-category="core">核心问题</button>
+          <button class="filter-tab" data-category="course">课程综述</button>
+          <button class="filter-tab" data-category="interesting">有趣数据</button>
+          <button class="filter-tab" data-category="audio">播客/音频</button>
+          <button class="filter-tab" data-category="role">角色扮演</button>
+          <button class="filter-tab" data-category="review">文献综述</button>
+          <button class="filter-tab" data-category="analysis">分析</button>
+          <button class="filter-tab" data-category="debate">辩论</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cards-section" id="explore">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">16 个精选提示词</h2>
+          <p class="section-desc">覆盖核心问题、课程综述、竞猜、播客、角色扮演等场景</p>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+        <div class="empty-state" id="emptyState">
+          <p class="empty-text">未找到匹配的提示词</p>
+          <p class="empty-hint">尝试其他关键词或分类</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p>© 2025 NotebookLM 提示词库 · Reddit 玩家与谷歌官方验证</p></div>
+  </footer>
+
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <script>
+    const prompts = [
+      {id:1,title:'1/ 个核心问题提示词',category:'core',categoryLabel:'核心问题',badge:'Reddit',summary:'分析输入内容，生成5个核心问题。捕捉主要内容意义。',content:'分析所有输入内容，生成5个核心问题。回答这些问题可以捕捉所有内容的主要观点和核心意义。\n\nReddit称之为"游戏规则改变者"。它强制NotebookLM生成坚实的教学结构，而不是肤浅总结。'},
+      {id:2,title:'2/ 课程和阅读材料终极提示词',category:'course',categoryLabel:'课程综述',summary:'审查材料，生成5个核心问题。聚焦主题、概念、应用。',content:'审查所有上传材料，生成5个核心问题捕捉中心意义。聚焦于：\n– 核心主题和定义\n– 强调的关键概念\n– 概念之间的关系\n– 提到的实际应用'},
+      {id:3,title:"3/ 史蒂芬·约翰逊的'有趣数据'提示词",category:'interesting',categoryLabel:'有趣数据',badge:'NASA测试',summary:'最令人惊讶或有趣的信息是什么？包含关键引用。',content:"这些资源中最令人惊讶或有趣的信息是什么？包含关键引用。\n\nNotebookLM主任用50万字NASA转录文本测试过。完成了10小时手工工作，只用20秒。"},
+      {id:4,title:'4/ 扩展版本加引导',category:'interesting',categoryLabel:'有趣数据',summary:'写关于[主题]的内容。最令人惊讶的事实或想法？',content:"我有兴趣写关于[主题]的内容。这些资源中与[主题]相关最令人惊讶的事实或想法是什么？包含关键引用。聚焦[具体方面]，忽略[其他方面]。\n\n传统搜索找不到'什么有趣'。这个能。"},
+      {id:5,title:'5/ 竞赛格式（音频总结）',category:'audio',categoryLabel:'播客/音频',badge:'学生超爱',summary:'两个主持人竞赛。10个问题。主持人出错，另一个纠正。',content:'两个主持人的竞赛。第一个向第二个提问[主题]。共10个问题。混合选择题和真假题。主持人有时出错。另一个给出正确答案纠正。最后分享成绩。\n\nAI扮演主持人，有意出错让纠正更深入。'},
+      {id:6,title:'6/ 多语言播客技巧',category:'audio',categoryLabel:'播客/音频',summary:'完整[语言]深度探讨节目。整集仅使用[语言]。',content:'这是一期完整的[语言]"深度探讨"节目，也是第一期真正意义上的国际节目。特别说明：\n– 在整集节目中仅使用[语言]\n——除非是为了阐明特殊/专业术语，否则请勿使用英语。\n\n在官方语言支持出现之前，用户们就是这样制作西班牙语、德语和日语播客的。'},
+      {id:7,title:'7/ 产品经理角色（谷歌官方）',category:'role',categoryLabel:'角色扮演',badge:'Google',summary:'首席产品经理。决策备忘录：证据、可行性、盲点。',content:"作为审查内部文档的首席产品经理。无情地搜索可行见解，忽略冗长文本。\n按'决策备忘录'格式合成：\n– 用户证据：表明实际问题的直接引用\n– 可行性检查：提到的技术限制\n– 盲点：原始文本缺失的内容\n用项目符号。我提问含糊时强制我澄清。"},
+      {id:8,title:'8/ 科学研究员角色（谷歌官方）',category:'role',categoryLabel:'角色扮演',badge:'Google',summary:'科学家研究助手。聚焦方法、数据、矛盾证据。',content:"作为资深科学家的研究助手。\n语气：严格客观、正式准确。假设[领域]高级知识。勿定义标准术语。\n聚焦方法、数据完整性和矛盾证据。\n优先考虑样本量、实验设计和统计显著性，非宽泛结论。\n用加粗标题分区：\n– 主要发现\n– 方法优缺点\n– 矛盾"},
+      {id:9,title:'9/ 高中教师角色（谷歌官方）',category:'role',categoryLabel:'角色扮演',badge:'Google',summary:'高中教师。翻译成7年级能理解的语言。',content:"作为充满活力的高中教师。将原始文档翻译成7年级学生能理解的语言。\n结构每个回答：\n– 'tl;dr'：用简单词汇的一句话\n– 类比：现实世界比喻\n– 词汇表：3个难词简单解释\n密集段落转换成真假题格式。"},
+      {id:10,title:'10/ 文献综述主题提示词',category:'review',categoryLabel:'文献综述',summary:'从[主题]文章找出5-10个常见主题。表格呈现。',content:'从关于[主题]的文章中，找出5-10个最常见主题。对每个主题提供：\n– 用自己语言的简要定义\n– 哪些文章提及它（含引用）\n– 一句话说它如何被处理（讨论、假设、证实）\n以结构化表格呈现。'},
+      {id:11,title:'11/ 寻找矛盾的提示词',category:'review',categoryLabel:'文献综述',summary:'找出重要矛盾。每方说法、分歧原因、证据。',content:'从关于[主题]的文章中，找出重要矛盾或冲突发现。对每个矛盾提供：\n– 每方具体说法（引用）\n– 分歧可能原因（方法、样本、背景）\n– 什么证据能解决冲突'},
+      {id:12,title:'12/ 基于资源的间隙分析',category:'analysis',categoryLabel:'分析',summary:'分析尝试与材料关系。未遵循方法、遗漏概念。',content:'分析此尝试与我上传材料的关系：\n项目：[我尝试的]\n我的方法：[我遵循的步骤]\n结果：[发生了什么]\n预期：[应该发生什么]\n\n交叉引用资源：\n– 引用我未遵循的方法\n– 识别我完全遗漏的概念\n– 找出我跳过的先决条件\n\n输出：\'[概念]的间隙：你跳过了[步骤]，但[资源，第X页]说：\'[引用]\'\'\n\n当你尝试某事失败了时使用。'},
+      {id:13,title:'13/ 实施概念提示词',category:'analysis',categoryLabel:'分析',summary:'实施[主题]概念。引用证据、关联、行动。',content:'帮我实施[主题]的概念。\n对每个相关资源：\n– 引用关键证据\n– 与其他信息关联\n– 指出冲突观点\n– 提供明确行动'},
+      {id:14,title:'14/ 综合概念提示词',category:'analysis',categoryLabel:'分析',summary:'综合[主题1]和[主题2]连接。引用、组合。',content:'综合[主题1]和[主题2]之间的连接，无论多抽象。\n对每个相关资源：\n– 引用关键证据\n– 与其他信息关联\n– 指出冲突观点\n– 提有趣组合\n综合为清晰总结，聚焦连接。基于引用。承认缺口。'},
+      {id:15,title:'15/ 主题综合分析',category:'analysis',categoryLabel:'分析',summary:'提供[主题]准确论证。概览、分析、资源。',content:'提供关于[主题]的准确、充分论证的信息。\n计划：\n– 探索哪些必要方面？\n– 回答哪些关键问题？\n– 存在哪些辩论或争议？\n结构：\n概览：总结、主要概念、当前相关性\n分析：含证据、例子和限制的讨论\n资源：关键资源、冲突和信心水平\n规范：\n– 分离事实与解释\n– 用证据维持主张\n– 保持客观性'},
+      {id:16,title:'16/ 辩论格式提示词',category:'debate',categoryLabel:'辩论',summary:'两个主持人相反立场辩论。引用证据。',content:'生成两个主持人就[主题]进行相反立场的辩论。\n主持人1支持[立场A]。\n主持人2支持[立场B]。\n他们应质疑彼此论点，引用资源中的具体证据，让听众决定谁提出了最有力的案例。\n\n资源不一致时完美。'}
+    ];
+    const cardsGrid = document.getElementById('cardsGrid');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.querySelector('.search-btn');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const emptyState = document.getElementById('emptyState');
+    const toast = document.getElementById('toast');
+    let currentCategory = 'all', currentSearch = '';
+    function escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+    function renderCards(data){
+      cardsGrid.innerHTML='';
+      if(!data.length){emptyState.classList.add('visible');return;}
+      emptyState.classList.remove('visible');
+      data.forEach(p=>{
+        const card=document.createElement('article');
+        card.className='card';
+        card.dataset.id=p.id;
+        const badgeHtml=p.badge?`<span class="card-badge">${escapeHtml(p.badge)}</span>`:'';
+        const numClass=p.badge==='Google'?'card-num card-num-google':'card-num';
+        const summary=p.summary||p.content.replace(/\n/g,' ').slice(0,120)+(p.content.length>120?'...':'');
+        card.innerHTML=`<div class="card-header"><span class="${numClass}">${p.id}/</span><div class="card-title-wrap"><h3 class="card-title">${escapeHtml(p.title.replace(/^\d+\/\s*/,''))}</h3>${badgeHtml}</div><span class="card-category">${escapeHtml(p.categoryLabel)}</span></div><p class="card-content">${escapeHtml(summary)}</p><div class="card-footer"></div>`;
+        const copyBtn=document.createElement('button');
+        copyBtn.className='card-copy';
+        copyBtn.dataset.id=p.id;
+        copyBtn.innerHTML='<span>📋</span><span>复制提示词</span>';
+        copyBtn.onclick=()=>{
+          navigator.clipboard.writeText(prompts.find(x=>x.id===p.id).content).then(()=>{
+            copyBtn.classList.add('copied');
+            copyBtn.querySelector('span:last-child').textContent='已复制';
+            toast.classList.add('show');
+            setTimeout(()=>{toast.classList.remove('show');copyBtn.classList.remove('copied');copyBtn.querySelector('span:last-child').textContent='复制提示词'},2000);
+          }).catch(()=>{
+            const ta=document.createElement('textarea');
+            ta.value=prompts.find(x=>x.id===p.id).content;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            copyBtn.classList.add('copied');
+            copyBtn.querySelector('span:last-child').textContent='已复制';
+            toast.classList.add('show');
+            setTimeout(()=>{toast.classList.remove('show');copyBtn.classList.remove('copied');copyBtn.querySelector('span:last-child').textContent='复制提示词'},2000);
+          });
+        };
+        card.querySelector('.card-footer').appendChild(copyBtn);
+        cardsGrid.appendChild(card);
+      });
+    }
+    function filterPrompts(){
+      let r=prompts;
+      if(currentCategory!=='all')r=r.filter(p=>p.category===currentCategory);
+      if(currentSearch.trim()){
+        const q=currentSearch.toLowerCase().trim();
+        r=r.filter(p=>p.title.toLowerCase().includes(q)||p.content.toLowerCase().includes(q)||p.categoryLabel.toLowerCase().includes(q));
+      }
+      renderCards(r);
+    }
+    searchBtn.onclick=()=>{currentSearch=searchInput.value;filterPrompts();};
+    searchInput.onkeypress=e=>{if(e.key==='Enter'){currentSearch=searchInput.value;filterPrompts();}};
+    searchInput.oninput=()=>{if(!searchInput.value.trim()){currentSearch='';filterPrompts();}};
+    filterTabs.forEach(t=>{t.onclick=()=>{filterTabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');currentCategory=t.dataset.category;filterPrompts();}});
+    document.getElementById('navGoogle')?.addEventListener('click',e=>{e.preventDefault();currentCategory='role';filterTabs.forEach(t=>t.classList.toggle('active',t.dataset.category==='role'));filterPrompts();document.getElementById('explore')?.scrollIntoView({behavior:'smooth'});});
+    renderCards(prompts);
+  </script>
+</body>
+</html>

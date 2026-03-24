@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotebookLM 提示词库 - 16 个精选提示词</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">NotebookLM 提示词库</span>
+      </a>
+      <nav class="nav">
+        <a href="#explore" class="nav-link">全部提示词</a>
+        <a href="#categories" class="nav-link">按场景</a>
+        <a href="#explore" class="nav-link nav-link-cta" id="navGoogle" data-filter="role">Google 官方</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title">NotebookLM 提示词大全</h1>
+        <p class="hero-desc">Reddit 玩家、谷歌官方和社区验证的高效提示词，一键复制即用</p>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="搜索提示词..." autocomplete="off">
+          <button type="button" class="search-btn">搜索</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters" id="categories">
+      <div class="container">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-category="all">全部</button>
+          <button class="filter-tab" data-category="core">核心问题</button>
+          <button class="filter-tab" data-category="course">课程综述</button>
+          <button class="filter-tab" data-category="interesting">有趣数据</button>
+          <button class="filter-tab" data-category="audio">播客/音频</button>
+          <button class="filter-tab" data-category="role">角色扮演</button>
+          <button class="filter-tab" data-category="review">文献综述</button>
+          <button class="filter-tab" data-category="analysis">分析</button>
+          <button class="filter-tab" data-category="debate">辩论</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cards-section" id="explore">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">16 个精选提示词</h2>
+          <p class="section-desc">覆盖核心问题、课程综述、竞猜、播客、角色扮演等场景</p>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+        <div class="empty-state" id="emptyState">
+          <p class="empty-text">未找到匹配的提示词</p>
+          <p class="empty-hint">尝试其他关键词或分类</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 NotebookLM 提示词库 · Reddit 玩家与谷歌官方验证</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
